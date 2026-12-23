@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prapti Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+    <h2 class="logo">Prapti</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-text">
+        <h1>Hello, I'm <span>Prapti</span></h1>
+        <p>Data Science Student | ML Enthusiast</p>
+        <p>College: <a href="https://mitaoe.ac.in/" target="_blank" style="color: #38bdf8;">MITAOE</a></p>
+        <button onclick="scrollToSection('projects')">View Projects</button>
+    </div>
+    <img src="assets/profile.jpg" alt="Profile">
+</section>
+
+<!-- About -->
+<section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+        I am a data science student passionate about machine learning,
+        healthcare AI, and building real-world projects.
+    </p>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="section">
+    <h2>Skills</h2>
+    <div class="skill-card">
+        <p>Python: 90%</p>
+        <div class="bar"><div class="fill" style="width: 90%;"></div></div>
+        <p>Machine Learning: 85%</p>
+        <div class="bar"><div class="fill" style="width: 85%;"></div></div>
+        <p>Data Analysis: 80%</p>
+        <div class="bar"><div class="fill" style="width: 80%;"></div></div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="section">
+    <h2>Projects</h2>
+
+    <div class="project-card">
+        <h3>Disease Prediction System</h3>
+        <p>ML model that predicts diseases based on symptoms.</p>
+    </div>
+
+    <div class="project-card">
+        <h3>Healthcare Chatbot</h3>
+        <p>AI chatbot that provides health advice.</p>
+    </div>
+
+    <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>Personal portfolio built using HTML & CSS.</p>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section">
+    <h2>Get in Touch</h2>
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Name (max 20)" maxlength="20" required>
+        <input type="tel" id="phone" placeholder="Phone (10 digits)" pattern="[0-9]{10}" maxlength="10" required>
+        <button type="submit">Submit</button>
+        <button type="button" onclick="clearForm()">Clear</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Prapti | All Rights Reserved</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
