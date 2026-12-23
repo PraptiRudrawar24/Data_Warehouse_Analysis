@@ -1,0 +1,48 @@
+
+services:
+  citus_master:
+    image: citusdata/citus:12.1.1
+    container_name: citus_master
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "55432:5432"
+    volumes:
+      - citus_master_data:/var/lib/postgresql/data
+    networks:
+      - cinema_network
+
+  citus_worker1:
+    image: citusdata/citus:12.1.1
+    container_name: citus_worker1
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - citus_worker1_data:/var/lib/postgresql/data
+    networks:
+      - cinema_network
+
+  citus_worker2:
+    image: citusdata/citus:12.1.1
+    container_name: citus_worker2
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - citus_worker2_data:/var/lib/postgresql/data
+    networks:
+      - cinema_network
+
+volumes:
+  citus_master_data:
+  citus_worker1_data:
+  citus_worker2_data:
+
+networks:
+  cinema_network:
+    driver: bridge
